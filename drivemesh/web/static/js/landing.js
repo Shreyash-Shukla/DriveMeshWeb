@@ -85,6 +85,7 @@
   /* ---- scroll-driven durability scene ---- */
   const scene = $("[data-scene]");
   if (!scene) return;
+  const staticScene = window.matchMedia("(max-width: 900px), (max-height: 850px)");
   const steps = $$(".scene-steps li", scene);
   const status = $("#sv-status");
   const fly1 = $("#fly-1"), fly2 = $("#fly-2");
@@ -114,6 +115,7 @@
   let ticking = false;
   function update() {
     ticking = false;
+    if (staticScene.matches) { setPhase(3); return; }
     const r = scene.getBoundingClientRect();
     const total = r.height - window.innerHeight;
     const prog = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
