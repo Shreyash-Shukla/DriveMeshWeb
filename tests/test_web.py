@@ -76,7 +76,7 @@ def test_landing_page_renders_for_visitors(client):
         'class="cta-band"',
     ):
         assert section in html, section
-    assert "What happens if an account dies?" in html and "Built by Prajin" in html
+    assert "What happens if an account dies?" in html and "Built by Prajin &amp; Shreyash" in html
     # strict-CSP friendly: no inline scripts, no inline style attributes, no third-party assets
     assert not re.search(r"<script(?![^>]*\bsrc=)", html)
     assert "style=" not in html
