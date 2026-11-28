@@ -148,7 +148,7 @@
 
   /* -- story: Split. Encrypt. Replicate. Relax. -- */
   const story = $("[data-story]");
-  const staticStory = window.matchMedia("(max-width: 900px), (max-height: 800px)");
+  const shortStory = window.matchMedia("(max-height: 680px)");
   const CAPTIONS = [
     "A 32 MB file becomes four 8 MiB chunks, streamed through. It's never held whole in memory.",
     "Each chunk is sealed with AES-256-GCM and gets a random name. Google only ever stores noise.",
@@ -203,9 +203,8 @@
       let ticking = false;
       const update = () => {
         ticking = false;
-        if (staticStory.matches) { render(1); return; }
         const r = story.getBoundingClientRect();
-        const total = r.height - window.innerHeight;
+        const total = shortStory.matches ? r.height / 2 : r.height - window.innerHeight;
         render(total > 0 ? clamp(-r.top / total) : 1);
       };
       window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
