@@ -317,13 +317,17 @@
 .story[data-phase="3"] .st-done { opacity: 1; }
 :root[data-theme="dark"] .st-chunk-body { stroke: var(--color-line-strong); }
 @media (max-width: 900px) {
-  .story { height: 360vh; }
   .story-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .story-words { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0; }
   .story-words li { font-size: clamp(1.6rem, 7vw, 2.4rem); }
   .story-words li.on { transform: none; }
   .story-caption { font-size: var(--fs-body); min-height: 4.8em; margin-bottom: var(--space-3); }
   .story-visual { max-width: 460px; justify-self: center; width: 100%; }
+}
+@media (max-width: 900px), (max-height: 800px) {
+  .story { height: auto; overflow: hidden; }
+  .story-stage { position: relative; height: auto; overflow: visible; padding: calc(var(--nav-h) + var(--space-6)) 0 var(--space-8); }
+  .story-words li { color: var(--color-ink); }
 }
 
 /* ---- noise wipe -------------------------------------------------------------------------- */
